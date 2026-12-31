@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/banner.png" alt="Dot – the answer, quietly in your menu bar" width="100%"></p>
+
 # Dot
 
 A tiny menu bar app for macOS. Copy or select a multiple-choice (or short free-text) question, press a shortcut, and a small dot in the menu bar shows the answer — no need to look at a chat window.
@@ -69,6 +71,7 @@ Needs Xcode Command Line Tools (`xcode-select --install`).
 Sources/Dot/Dot.swift        menu bar app (status dot, shortcuts, menu)
 Sources/CLI/dot-answer.swift helper: reads the clipboard, asks the AI, writes the status
 Tools/makeicon.swift         generates the app icon
+Tools/makebanner.swift       generates docs/banner.png
 scripts/                     build + installer scripts
 ```
 
