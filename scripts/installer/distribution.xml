@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<installer-gui-script minSpecVersion="2">
+    <title>Dot</title>
+    <welcome file="welcome.html" mime-type="text/html"/>
+    <license file="license.txt" mime-type="text/plain"/>
+    <conclusion file="conclusion.html" mime-type="text/html"/>
+    <background file="background.png" alignment="bottomleft" scaling="proportional" mime-type="image/png"/>
+    <background-darkAqua file="background.png" alignment="bottomleft" scaling="proportional" mime-type="image/png"/>
+    <options customize="never" require-scripts="false" hostArchitectures="arm64,x86_64"/>
+    <domains enable_anywhere="false" enable_currentUserHome="false" enable_localSystem="true"/>
+    <choices-outline><line choice="default"><line choice="dev.bysasa.dot.pkg"/></line></choices-outline>
+    <choice id="default"/>
+    <choice id="dev.bysasa.dot.pkg" visible="false" title="Dot"><pkg-ref id="dev.bysasa.dot.pkg"/></choice>
+    <pkg-ref id="dev.bysasa.dot.pkg" onConclusion="none">Dot-component.pkg</pkg-ref>
+</installer-gui-script>

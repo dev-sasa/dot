@@ -1,0 +1,5 @@
+#!/bin/bash
+# Nach der Installation: Dot für den angemeldeten Benutzer starten.
+USER_NAME=$(stat -f%Su /dev/console)
+[ -n "$USER_NAME" ] && [ "$USER_NAME" != "root" ] && sudo -u "$USER_NAME" open -a "/Applications/Dot.app" || true
+exit 0

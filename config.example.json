@@ -1,0 +1,8 @@
+{
+  "provider": "anthropic",
+  "anthropic_key": "PASTE-YOUR-ANTHROPIC-KEY-HERE",
+  "anthropic_model": "claude-sonnet-5-6",
+  "api_key": "PASTE-YOUR-OPENAI-KEY-HERE",
+  "model": "gpt-6.3-astra",
+  "led": false
+}
