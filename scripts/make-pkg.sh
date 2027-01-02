@@ -2,7 +2,7 @@
 # Erzeugt build/Dot-<Version>.pkg (Installer mit Willkommens-/Abschlussseite, installiert nach /Applications)
 set -euo pipefail
 cd "$(dirname "$0")/.."
-VERSION="${VERSION:-1.0.0}"
+VERSION="${VERSION:-1.1.1}"
 ./scripts/build.sh
 mkdir -p build/pkgroot build/resources
 cp -R build/Dot.app build/pkgroot/

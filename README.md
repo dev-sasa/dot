@@ -13,7 +13,13 @@ Ein winziges Menüleisten-Programm für macOS. Frage markieren, Tastenkürzel dr
 3. Dot copies the selection, sends it to an AI (Claude or OpenAI) and shows the answer next to the dot:
    - `B` or `B, C` — letters of the correct options, counted top to bottom (A = first option)
    - a number or short text for questions without options
-4. Dot colors: grey = ready · green = answer · **red = error** (click for the reason) · **yellow = same question sent twice** (nothing is sent again) · ring = paused · **purple = Caps Lock on** (answer hidden; turn Caps Lock off to see it again).
+4. Dot colors: grey = ready · green = answer · **red = error** (click for the reason) · **orange = the AI is not sure** (the answer gets a `?`, double-check it) · **yellow = same question sent twice** (nothing is sent again) · ring = paused · **purple = Caps Lock on** (answer hidden; turn Caps Lock off to see it again).
+
+**Screen selection:** when a question can't be selected (image, PDF, video), press **⌃⌥⌘S**, drag a rectangle around it, and Dot reads it from the picture. This needs the *Screen & System Audio Recording* permission (Dot asks on first use; quit and reopen Dot after allowing it). The picture is only sent to your AI provider and deleted right away.
+
+**History:** the dot's menu has a **History** submenu with your last 10 questions and answers. Click an entry to see the full question. It also powers the duplicate check, so any of the last 10 questions is recognized if you send it again.
+
+**Permissions:** the **Settings** window shows whether *Accessibility* and *Screen recording* are granted (green = granted, red = missing). *Enable …* opens the matching System Settings pane. *Restart Dot* is needed once after granting.
 
 Other features: pause shortcut (**⌃⌥⌘P**, changeable), start at login, German/English UI (follows the system language). Everything else lives in the **Settings** submenu of the dot (see below).
 
@@ -26,21 +32,23 @@ Other features: pause shortcut (**⌃⌥⌘P**, changeable), start at login, Ger
 1. Download `Dot-x.y.z.pkg` from the Releases page and open it.
    The package is not notarized, so macOS may block it: right-click → **Open**, or *System Settings → Privacy & Security → Open Anyway*.
 2. Dot starts and appears in the menu bar.
-3. Click the dot → **Settings → API key …**, paste your key, click *Save*. Pick your provider in the same submenu (*Provider: Claude* / *Provider: OpenAI*).
+3. Click the dot → **Settings …** (⌘,), pick your provider, paste your key, click *Save*.
 4. Select a question and press ⌃⌥⌘L. macOS asks for the **Accessibility** permission (needed to copy your selection) — click *Open System Settings* and enable *Dot* under *Privacy & Security → Accessibility*.
    If *Dot* is not in that list yet, press the shortcut once with some text selected, or add it with the **+** button (`/Applications/Dot.app`). Then quit and reopen Dot once.
 
-## Settings (click the dot → Settings)
+## Settings (click the dot → Settings …)
 
-| entry | what it does |
+A settings window opens with:
+
+| setting | what it does |
 |---|---|
-| Provider: Claude / OpenAI | choose which AI answers (check mark = active) |
-| API key … | paste the key for the active provider |
-| Open config file in TextEdit | advanced options, see below |
-| Answer question: ⌃⌥⌘L – change … | press a new key combination to replace the shortcut |
-| Pause on/off: ⌃⌥⌘P – change … | same for the pause shortcut |
-| Start at login | check mark = Dot starts when you log in |
+| AI provider | choose Claude or OpenAI |
+| API key | paste the key for the active provider and click *Save* (shows whether a key is stored) |
+| Shortcuts | *Change …* next to *Answer question* (⌃⌥⌘L), *Screen selection* (⌃⌥⌘S) and *Pause on/off* (⌃⌥⌘P): press a new key combination |
+| Permissions | *Accessibility* and *Screen recording* with a green (granted) / red (missing) dot; *Enable …* opens the matching System Settings pane, *Restart Dot* applies a new permission |
+| Start at login | Dot starts when you log in |
 | Blink the Caps Lock LED | optional: also show the answer as blinks (A = 1×, B = 2× …) |
+| Open config file in TextEdit | advanced options, see below |
 
 The main menu also has **Paused** (no requests are sent while it is checked) and **Quit**.
 
@@ -84,9 +92,10 @@ Quit Dot from its menu, then delete `/Applications/Dot.app` and `~/Library/Appli
 ## Deutsch – Kurzanleitung
 
 1. `Dot-x.y.z.pkg` öffnen (bei Warnung: Rechtsklick → Öffnen).
-2. Auf den Punkt in der Menüleiste klicken → **Einstellungen → API-Schlüssel …**, Schlüssel einfügen, speichern. Im selben Untermenü den Anbieter wählen (Claude oder OpenAI).
+2. Auf den Punkt in der Menüleiste klicken → **Einstellungen …**, Anbieter wählen (Claude oder OpenAI), Schlüssel einfügen, speichern.
 3. Frage markieren, **⌃⌥⌘L** drücken. Beim ersten Mal die Bedienungshilfen-Berechtigung für *Dot* erlauben (steht *Dot* nicht in der Liste: Kürzel einmal drücken oder mit **+** hinzufügen, dann Dot neu starten).
-4. Antwort steht neben dem Punkt. Rot = Fehler, Gelb = gleiche Frage doppelt, Lila = Caps Lock an (Antwort versteckt), Ring = pausiert (⌃⌥⌘P). Kürzel, Anbieter und Autostart änderst du unter **Einstellungen**.
+4. Antwort steht neben dem Punkt. Rot = Fehler, Orange = KI ist unsicher (Antwort mit „?“), Gelb = gleiche Frage doppelt, Lila = Caps Lock an (Antwort versteckt), Ring = pausiert (⌃⌥⌘P). Kürzel, Anbieter und Autostart änderst du unter **Einstellungen**.
+5. Frage als Bild, PDF oder Video? **⌃⌥⌘S** drücken, Rahmen um die Frage ziehen – Dot liest sie aus dem Bild (braucht die Berechtigung „Bildschirmaufnahme“). Unter **Verlauf** siehst du die letzten 10 Fragen mit Antworten. In den **Einstellungen** siehst du unter **Berechtigungen**, was Dot schon darf (grün) und was noch fehlt (rot); ein Klick öffnet die passende Systemeinstellung.
 
 ## License
 

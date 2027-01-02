@@ -1,11 +1,15 @@
-// Erzeugt das README-Bild docs/banner.png
+// Erzeugt das README-Bild:  makebanner <ausgabe.png> [breite hoehe]   (Standard 1600x700)
 import Cocoa
 
-let W: CGFloat = 1600, H: CGFloat = 700
+let args = CommandLine.arguments
+let W: CGFloat = args.count > 3 ? CGFloat(Double(args[2]) ?? 1600) : 1600
+let H: CGFloat = args.count > 3 ? CGFloat(Double(args[3]) ?? 700) : 700
 let img = NSImage(size: NSSize(width: W, height: H), flipped: false) { r in
     // Hintergrund
     NSGradient(starting: NSColor(calibratedRed: 0.09, green: 0.10, blue: 0.13, alpha: 1),
                ending: NSColor(calibratedRed: 0.15, green: 0.16, blue: 0.20, alpha: 1))!.draw(in: r, angle: -35)
+    // Inhalt (Entwurf 1600x700) mittig platzieren, falls das Bild ein anderes Format hat
+    let t = NSAffineTransform(); t.translateX(by: (W - 1600) / 2, yBy: (H - 700) / 2); t.concat()
 
     func text(_ s: String, _ x: CGFloat, _ y: CGFloat, size: CGFloat, weight: NSFont.Weight = .regular,
               color: NSColor = .white, align: NSTextAlignment = .left, width: CGFloat = 900) {
