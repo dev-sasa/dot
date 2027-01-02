@@ -51,6 +51,14 @@ func spinner(angle: CGFloat) -> NSImage {
     return img
 }
 
+extension App: NSComboBoxDelegate {
+    func controlTextDidEndEditing(_ obj: Notification) { if (obj.object as? NSComboBox) === modelBox { modelChanged() } }
+    func comboBoxSelectionDidChange(_ n: Notification) {
+        // Auswahl aus der Liste: Wert erst nach dem Umschalten der Auswahl lesen
+        DispatchQueue.main.async { self.modelChanged() }
+    }
+}
+
 /// Abgerundete Karte für das Einstellungsfenster (passt sich Hell/Dunkel an)
 final class CardView: NSView {
     override init(frame: NSRect) { super.init(frame: frame); wantsLayer = true }
@@ -211,6 +219,11 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
     // ---- Einstellungsfenster ------------------------------------------------------------------
     var settingsWindow: NSWindow?
     var tick = 0
+    var refreshingUI = false
+    let modelBox = NSComboBox()
+    let claudeModels = ["claude-sonnet-5-6", "claude-opus-5-6", "claude-haiku-5-5", "claude-fable-5-2"]
+    let openAIModels = ["gpt-6.3-astra"]
+    let claudeDefault = "claude-sonnet-5-6", openAIDefault = "gpt-6.3-astra"
     let accMark = NSTextField(labelWithString: "●"), scrMark = NSTextField(labelWithString: "●")
     let accState = NSTextField(labelWithString: ""), scrState = NSTextField(labelWithString: "")
     let accBtn = NSButton(title: "", target: nil, action: nil), scrBtn = NSButton(title: "", target: nil, action: nil)
@@ -249,6 +262,10 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
         provPopup.addItems(withTitles: ["Claude (Anthropic)", "OpenAI (ChatGPT)"])
         provPopup.target = self; provPopup.action = #selector(providerChanged)
         keyField.widthAnchor.constraint(equalToConstant: 190).isActive = true
+        modelBox.widthAnchor.constraint(equalToConstant: 230).isActive = true
+        modelBox.completes = true; modelBox.numberOfVisibleItems = 8
+        modelBox.target = self; modelBox.action = #selector(modelChanged)
+        modelBox.delegate = self
         let save = NSButton(title: tr("Speichern", "Save"), target: self, action: #selector(saveKey))
         keyStatus.font = .systemFont(ofSize: 11)
         accBtn.target = self; accBtn.action = #selector(openAccessibility)
@@ -308,6 +325,7 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
         // --- Abschnitte ---
         let aiCard = card([
             hrow([name(tr("Anbieter", "Provider")), provPopup]),
+            hrow([name(tr("Modell", "Model")), modelBox]),
             hrow([name(tr("API-Schlüssel", "API key")), keyField, save]),
             hrow([name(""), keyStatus]),
         ])
@@ -348,12 +366,19 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     func refreshSettingsUI() {
+        refreshingUI = true; defer { refreshingUI = false }
         let c = readConfig()
         let claude = ((c["provider"] as? String) ?? "openai").lowercased() == "anthropic"
         provPopup.selectItem(at: claude ? 0 : 1)
         let keyName = claude ? "anthropic_key" : "api_key"
         let prefix = claude ? "sk-ant-" : "sk-"
         keyField.placeholderString = prefix + "…"
+        let modelKey = claude ? "anthropic_model" : "model"
+        let defModel = claude ? claudeDefault : openAIDefault
+        modelBox.removeAllItems()
+        modelBox.addItems(withObjectValues: claude ? claudeModels : openAIModels)
+        modelBox.placeholderString = defModel
+        modelBox.stringValue = (c[modelKey] as? String) ?? defModel
         let valid = ((c[keyName] as? String) ?? "").hasPrefix(prefix)
         keyStatus.stringValue = valid ? tr("✓ Schlüssel gespeichert (zum Ersetzen neuen einfügen)", "✓ Key saved (paste a new one to replace it)")
                                       : tr("Noch kein Schlüssel gespeichert", "No key saved yet")
@@ -374,6 +399,18 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
         set(accMark, accState, accBtn, AXIsProcessTrusted())
         set(scrMark, scrState, scrBtn, CGPreflightScreenCaptureAccess())
+    }
+
+    /// Modell speichern (leer = Standard des Anbieters)
+    @objc func modelChanged() {
+        guard !refreshingUI else { return }
+        let claude = provPopup.indexOfSelectedItem == 0
+        let key = claude ? "anthropic_model" : "model"
+        let v = modelBox.stringValue.trimmingCharacters(in: .whitespacesAndNewlines)
+        var c = readConfig()
+        if v.isEmpty { c.removeValue(forKey: key) } else { c[key] = v }
+        writeConfig(c)
+        refreshSettingsUI()
     }
 
     @objc func providerChanged() {

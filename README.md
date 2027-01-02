@@ -43,6 +43,7 @@ A settings window opens with:
 | setting | what it does |
 |---|---|
 | AI provider | choose Claude or OpenAI |
+| Model | pick a model from the list or type any model name your provider offers; empty = the provider's default |
 | API key | paste the key for the active provider and click *Save* (shows whether a key is stored) |
 | Shortcuts | *Change …* next to *Answer question* (⌃⌥⌘L), *Screen selection* (⌃⌥⌘S) and *Pause on/off* (⌃⌥⌘P): press a new key combination |
 | Permissions | *Accessibility* and *Screen recording* with a green (granted) / red (missing) dot; *Enable …* opens the matching System Settings pane, *Restart Dot* applies a new permission |
