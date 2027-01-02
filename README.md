@@ -2,9 +2,9 @@
 
 # Dot
 
-A tiny menu bar app for macOS. Copy or select a multiple-choice (or short free-text) question, press a shortcut, and a small dot in the menu bar shows the answer — no need to look at a chat window.
+**English** · [Deutsch](README.de.md)
 
-Ein winziges Menüleisten-Programm für macOS. Frage markieren, Tastenkürzel drücken, und ein kleiner Punkt in der Menüleiste zeigt die Antwort an. *(Deutsche Kurzanleitung unten.)*
+A tiny menu bar app for macOS. Copy or select a multiple-choice (or short free-text) question, press a shortcut, and a small dot in the menu bar shows the answer — no need to look at a chat window.
 
 ## How it works
 
@@ -21,7 +21,7 @@ Ein winziges Menüleisten-Programm für macOS. Frage markieren, Tastenkürzel dr
 
 **Permissions:** the **Settings** window shows whether *Accessibility* and *Screen recording* are granted (green = granted, red = missing). *Enable …* opens the matching System Settings pane. *Restart Dot* is needed once after granting.
 
-Other features: pause shortcut (**⌃⌥⌘P**, changeable), start at login, German/English UI (follows the system language). Everything else lives in the **Settings** submenu of the dot (see below).
+Other features: pause shortcut (**⌃⌥⌘P**, changeable), start at login, German/English UI (follows the system language). Everything else lives in the **Settings** window (see below).
 
 > ⚠️ Your question text is sent to the AI provider you configure. Don't use it where that isn't allowed (e.g. exams, confidential material). You are responsible for how you use this tool.
 
@@ -62,15 +62,15 @@ The main menu also has **Paused** (no requests are sent while it is checked) and
 | `provider` | `"anthropic"` (Claude) or `"openai"` |
 | `anthropic_key`, `anthropic_model` | Claude key (`sk-ant-…`) and model |
 | `api_key`, `model` | OpenAI key (`sk-…`) and model |
-| `led` | `true` blinks the Caps Lock LED (A = 1×, B = 2× …); default `false` (also in the Settings menu) |
+| `led` | `true` blinks the Caps Lock LED (A = 1×, B = 2× …); default `false` (also in the Settings window) |
 
-You normally don't need to edit this file — use the Settings menu. The key stays on your Mac (file mode 600) and is only sent to the provider's API.
+You normally don't need to edit this file — use the Settings window. The key stays on your Mac (file mode 600) and is only sent to the provider's API.
 
 ## Build from source
 
 ```bash
 ./scripts/build.sh        # → build/Dot.app (universal)
-./scripts/make-pkg.sh     # → build/Dot-1.0.0.pkg (installer)
+./scripts/make-pkg.sh     # → build/Dot-<version>.pkg (installer)
 VERSION=1.2.0 ./scripts/make-pkg.sh
 ```
 
@@ -90,13 +90,9 @@ Dot talks to its helper through a small status file in `~/Library/Application Su
 
 Quit Dot from its menu, then delete `/Applications/Dot.app` and `~/Library/Application Support/Dot`.
 
-## Deutsch – Kurzanleitung
+## Deutsch
 
-1. `Dot-x.y.z.pkg` öffnen (bei Warnung: Rechtsklick → Öffnen).
-2. Auf den Punkt in der Menüleiste klicken → **Einstellungen …**, Anbieter wählen (Claude oder OpenAI), Schlüssel einfügen, speichern.
-3. Frage markieren, **⌃⌥⌘L** drücken. Beim ersten Mal die Bedienungshilfen-Berechtigung für *Dot* erlauben (steht *Dot* nicht in der Liste: Kürzel einmal drücken oder mit **+** hinzufügen, dann Dot neu starten).
-4. Antwort steht neben dem Punkt. Rot = Fehler, Orange = KI ist unsicher (Antwort mit „?“), Gelb = gleiche Frage doppelt, Lila = Caps Lock an (Antwort versteckt), Ring = pausiert (⌃⌥⌘P). Kürzel, Anbieter und Autostart änderst du unter **Einstellungen**.
-5. Frage als Bild, PDF oder Video? **⌃⌥⌘S** drücken, Rahmen um die Frage ziehen – Dot liest sie aus dem Bild (braucht die Berechtigung „Bildschirmaufnahme“). Unter **Verlauf** siehst du die letzten 10 Fragen mit Antworten. In den **Einstellungen** siehst du unter **Berechtigungen**, was Dot schon darf (grün) und was noch fehlt (rot); ein Klick öffnet die passende Systemeinstellung.
+Eine ausführliche deutsche Anleitung steht in [README.de.md](README.de.md).
 
 ## License
 
