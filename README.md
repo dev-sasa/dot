@@ -35,6 +35,7 @@ Other features: pause shortcut (**⌃⌥⌘P**, changeable), start at login, Ger
 3. Click the dot → **Settings …** (⌘,), pick your provider, paste your key, click *Save*.
 4. Select a question and press ⌃⌥⌘L. macOS asks for the **Accessibility** permission (needed to copy your selection) — click *Open System Settings* and enable *Dot* under *Privacy & Security → Accessibility*.
    If *Dot* is not in that list yet, press the shortcut once with some text selected, or add it with the **+** button (`/Applications/Dot.app`). Then quit and reopen Dot once.
+   After an update or reinstall, macOS can show a permission as switched on although it no longer works for the new copy of Dot. Dot detects this on its first start and clears the outdated entry; click *Enable …* in the Settings window (it clears it too) and allow Dot again.
 
 ## Settings (click the dot → Settings …)
 

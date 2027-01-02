@@ -35,6 +35,7 @@ Weitere Funktionen: Pause-Kürzel (**⌃⌥⌘P**, änderbar), Start beim Anmeld
 3. Klicke auf den Punkt → **Einstellungen …** (⌘,), wähle deinen Anbieter, füge deinen Schlüssel ein und klicke auf *Speichern*.
 4. Markiere eine Frage und drücke ⌃⌥⌘L. macOS fragt nach der Berechtigung **Bedienungshilfen** (nötig, um deine Markierung zu kopieren). Klicke auf *Systemeinstellungen öffnen* und schalte *Dot* unter *Datenschutz & Sicherheit → Bedienungshilfen* ein.
    Steht *Dot* noch nicht in der Liste, drücke das Kürzel einmal mit markiertem Text oder füge Dot mit dem **+** hinzu (`/Applications/Dot.app`). Beende Dot danach einmal und öffne es neu.
+   Nach einem Update oder einer Neuinstallation kann macOS eine Berechtigung noch als eingeschaltet zeigen, obwohl sie für die neue Kopie von Dot nicht mehr wirkt. Dot erkennt das beim ersten Start und löscht den veralteten Eintrag. Auch *Aktivieren …* im Einstellungsfenster löscht ihn. Erlaube Dot danach noch einmal.
 
 ## Einstellungen (Klick auf den Punkt → Einstellungen …)
 

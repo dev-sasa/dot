@@ -2,6 +2,7 @@
 import Cocoa
 import Carbon.HIToolbox
 import ServiceManagement
+import CryptoKit
 
 /// Sprache folgt der Mac-Systemsprache: Deutsch, sonst Englisch
 func tr(_ de: String, _ en: String) -> String {
@@ -89,6 +90,7 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
            NSRunningApplication.runningApplications(withBundleIdentifier: id).contains(where: { $0 != NSRunningApplication.current }) {
             NSApp.terminate(nil); return
         }
+        healStalePermissions()
         installEditMenu()
         migrateOldData()
         ensureConfig()
@@ -445,14 +447,48 @@ final class App: NSObject, NSApplicationDelegate, NSMenuDelegate {
     func openSettingsPane(_ anchor: String) {
         if let u = URL(string: "x-apple.systempreferences:com.apple.preference.security?\(anchor)") { NSWorkspace.shared.open(u) }
     }
+    // ---- Veraltete Berechtigungen reparieren -----------------------------------------------------
+    // Dot ist ad hoc signiert: Mit jeder neuen oder neu installierten Programmdatei gilt eine alte
+    // Freigabe nicht mehr, obwohl der Schalter in den Systemeinstellungen noch an ist. Dann sieht es
+    // aus, als hätte Dot die Berechtigung, aber sie wirkt nicht. Lösung: den veralteten Eintrag löschen,
+    // damit Dot sauber neu fragen kann.
+    func resetPermission(_ service: String) {
+        guard let id = Bundle.main.bundleIdentifier else { return }
+        let p = Process()
+        p.executableURL = URL(fileURLWithPath: "/usr/bin/tccutil")
+        p.arguments = ["reset", service, id]
+        p.standardOutput = nil; p.standardError = nil
+        try? p.run(); p.waitUntilExit()
+    }
+
+    /// Fingerabdruck der laufenden Programmdatei (ändert sich bei jeder neuen Version / Neuinstallation)
+    func binaryFingerprint() -> String? {
+        guard let url = Bundle.main.executableURL, let data = try? Data(contentsOf: url) else { return nil }
+        return SHA256.hash(data: data).map { String(format: "%02x", $0) }.joined()
+    }
+
+    /// Beim ersten Start einer neuen Programmdatei: Fehlt die Berechtigung trotz eines Eintrags, löschen.
+    func healStalePermissions() {
+        guard let fp = binaryFingerprint() else { return }
+        let d = UserDefaults.standard
+        guard d.string(forKey: "binaryFingerprint") != fp else { return }   // gleiche Datei wie zuletzt: nichts tun
+        if !AXIsProcessTrusted() { resetPermission("Accessibility") }
+        if !CGPreflightScreenCaptureAccess() { resetPermission("ScreenCapture") }
+        d.set(fp, forKey: "binaryFingerprint")
+    }
+
     @objc func openAccessibility() {
         if !AXIsProcessTrusted() {
+            resetPermission("Accessibility")   // veralteten Schalter entfernen, dann neu fragen
             _ = AXIsProcessTrustedWithOptions([kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true] as CFDictionary)
         }
         openSettingsPane("Privacy_Accessibility")
     }
     @objc func openScreenRecording() {
-        if !CGPreflightScreenCaptureAccess() { CGRequestScreenCaptureAccess() }
+        if !CGPreflightScreenCaptureAccess() {
+            resetPermission("ScreenCapture")   // veralteten Schalter entfernen, dann neu fragen
+            CGRequestScreenCaptureAccess()
+        }
         openSettingsPane("Privacy_ScreenCapture")
     }
     @objc func restartApp() {

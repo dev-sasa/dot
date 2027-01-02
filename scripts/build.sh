@@ -2,7 +2,7 @@
 # Baut Dot.app (universal: Apple Silicon + Intel) nach build/Dot.app
 set -euo pipefail
 cd "$(dirname "$0")/.."
-VERSION="${VERSION:-1.2.0}"
+VERSION="${VERSION:-1.2.1}"
 BUNDLE_ID="dev.bysasa.dot"
 OUT="build"; APP="$OUT/Dot.app"
 rm -rf "$OUT"; mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Helpers" "$APP/Contents/Resources" "$OUT/tmp"
